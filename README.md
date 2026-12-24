@@ -1,11 +1,11 @@
 # Climex — chatbot de temperatura brasileira
 
-Projeto acadêmico de pós-graduação: Telegram + n8n + OpenWeather. Recebe mensagens em português, consulta a temperatura atual e responde em graus Celsius. O fluxograma foi modelado e simulado no Cria Chat Studio (CCS), convertido em nós nativos do n8n e enviado pela integração New API. Este repositório contém o fluxo exportado do n8n, **sem tokens, credenciais ou endereço privado**.
+Projeto acadêmico de pós-graduação: Telegram + n8n + OpenWeather. Recebe mensagens em português, consulta a temperatura atual e responde em graus Celsius. O fluxograma foi modelado e simulado no [Cria Chat Studio (CCS)](https://github.com/douglascorreacavasso/CCS---CRIA-CHAT-STUDIO-V12.3), convertido em nós nativos do n8n e enviado pela integração [New API](https://github.com/douglascorreacavasso/New-API). O CCS foi a ferramenta de autoria, simulação das conversas e revisão de intenções; a New API, a camada de integração para publicar/atualizar o fluxo. A execução do chatbot fica no n8n, sem exigir que o avaliador instale o CCS. Este repositório contém o fluxo exportado do n8n, **sem tokens, credenciais ou endereço privado**.
 
 ## Importação
 
 1. Inicie uma instância n8n (ambiente validado: 2.27.5).
-2. No editor, importe workflow-chatbot-telegram.json. O arquivo é inativo por segurança.
+2. No editor, importe `workflow-chatbot-telegram.json` (nome da seção Entrega do enunciado) ou `workflow-telegram-chatbot.json` (nome da seção Exportação). São cópias idênticas do mesmo workflow; importe somente uma. O arquivo é inativo por segurança.
 3. Configure no ambiente da instância OPENWEATHER_API_KEY com sua própria chave. Permita que os nós acessem essa variável na instância de laboratório (N8N_BLOCK_ENV_ACCESS_IN_NODE=false), sem expor o editor à internet.
 4. Em Credentials, crie uma credencial Telegram API com seu TELEGRAM_BOT_TOKEN obtido pelo BotFather. Selecione a mesma credencial no Telegram Trigger e em todos os nós Telegram de envio. Não coloque o token no JSON.
 5. Para o Telegram Trigger funcionar, configure uma URL HTTPS pública de webhook com WEBHOOK_URL, mantendo a interface administrativa e API privada. Em ambiente local, use uma ponte HTTPS restrita ao webhook (não disponibilize todo o editor). Para publicação persistente, utilize uma hospedagem HTTPS estável.
@@ -27,9 +27,12 @@ Envie /start, Oi!, Curitiba,PR,BR, São Paulo SP, Belo Horizonte MG, qual a temp
 
 Revisão 12: **1.000/1.000 simulações determinísticas** no CCS com dados fictícios: as 500 anteriores e mais 200 variações de intenções, 200 variações de localização, 100 entradas adversas. As 10 temperaturas-limite de Curitiba foram verificadas na revisão 11; também foram executados 12 casos de roteador, 20 de normalizador e 9 casos adicionais no código compilado. Veja testes-resumo.json.
 
-Durante implantação, o Telegram confirmou o webhook e o usuário recebeu **33 °C para Curitiba/PR em 24/12/2026 às 14:25 BRT**, na revisão inicial, e novamente às 14:36 BRT na revisão 11, com resposta conversacional e dica de hidratação. A revisão 12 corrigiu a intenção de despedida e agradecimento, foi publicada no mesmo workflow, com 36 nós, conexões e versão ativa conferidas por leitura de volta. Os 1.000 casos são simulados, não representam chamadas externas.
+Durante implantação, o Telegram confirmou o webhook e o usuário recebeu **33 °C para Curitiba/PR em 24/12/2026 às 14:25 BRT**, na revisão inicial, e novamente às 14:36 BRT na revisão 11, com resposta conversacional e dica de hidratação. A revisão 12 corrigiu a intenção de despedida e agradecimento, foi publicada no mesmo workflow, com 36 nós, conexões e versão ativa conferidas por leitura de volta. Os 1.000 casos são simulados, não representam chamadas externas. O registro de implantação demonstra Curitiba; para fechar o checklist acadêmico de testes ao vivo, execute e registre também São Paulo/SP, Belo Horizonte/MG e uma cidade inexistente.
 
 ## Referências
+
+- [Cria Chat Studio (CCS) — repositório do projeto de autoria e simulação](https://github.com/douglascorreacavasso/CCS---CRIA-CHAT-STUDIO-V12.3)
+- [New API — repositório da integração CCS/n8n](https://github.com/douglascorreacavasso/New-API)
 
 - [Telegram Bot API](https://core.telegram.org/bots/api)
 - [OpenWeather Current Weather](https://openweathermap.org/api/current)
