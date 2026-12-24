@@ -1,0 +1,93 @@
+{
+  "schema": "climex.live-provider-qa/1",
+  "workflowSha256": "1e6669d59cdad9beb4934b63ddc135f037e281392c42ceb4ef9ff3c4b379ef02",
+  "n8n": "2.27.5",
+  "environment": "isolated CLI workflow variants; original Telegram trigger/input and send substituted, original weather/validation code and IF/HTTP retained",
+  "productionWorkflowUntouched": true,
+  "telegramMessagesSent": false,
+  "cases": [
+    {
+      "case": "sp",
+      "input": "São Paulo SP",
+      "importExit": 0,
+      "executeExit": 0,
+      "status": "success",
+      "at": "2026-12-24T23:45:35.034Z",
+      "nodeCount": 24,
+      "geoStatus": 200,
+      "weatherStatus": 200,
+      "coordinateStatus": null,
+      "result": [
+        {
+          "expectedCity": true,
+          "temperature": "26",
+          "expectedError": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "bh",
+      "input": "Belo Horizonte MG",
+      "importExit": 0,
+      "executeExit": 0,
+      "status": "success",
+      "at": "2026-12-24T23:45:43.134Z",
+      "nodeCount": 24,
+      "geoStatus": 200,
+      "weatherStatus": 200,
+      "coordinateStatus": null,
+      "result": [
+        {
+          "expectedCity": true,
+          "temperature": "27",
+          "expectedError": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "inexistente",
+      "input": "Cidadeinexistente PR",
+      "importExit": 0,
+      "executeExit": 0,
+      "status": "success",
+      "at": "2026-12-24T23:45:50.506Z",
+      "nodeCount": 21,
+      "geoStatus": 200,
+      "weatherStatus": null,
+      "coordinateStatus": null,
+      "result": [
+        {
+          "expectedCity": false,
+          "temperature": null,
+          "expectedError": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "approved": 3,
+  "telegram_live": {
+    "workflow_active": true,
+    "successful_executions_observed": 16,
+    "curitiba_provider_queries_confirmed": 4,
+    "examples": [
+      {
+        "input": "Curitiba PR",
+        "dateTimeBRT": "2026-12-24T14:25:17-03:00",
+        "weatherStatus": 200,
+        "telegramDelivery": true,
+        "temperatureC": 33
+      },
+      {
+        "input": "Curitiba PR",
+        "dateTimeBRT": "2026-12-24T19:00:39-03:00",
+        "weatherStatus": 200,
+        "telegramDelivery": true,
+        "temperatureC": 30
+      }
+    ],
+    "scope": "Live Telegram receipt applies only to Curitiba. Other cities and nonexistent test exercised the n8n workflow with real OpenWeather API, replacing transport for a test harness."
+  }
+}
