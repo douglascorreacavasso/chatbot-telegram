@@ -27,7 +27,16 @@ Envie /start, Oi!, Curitiba,PR,BR, São Paulo SP, Belo Horizonte MG, qual a temp
 
 Revisão 12: **1.000/1.000 simulações determinísticas** no CCS com dados fictícios: as 500 anteriores e mais 200 variações de intenções, 200 variações de localização, 100 entradas adversas. As 10 temperaturas-limite de Curitiba foram verificadas na revisão 11; também foram executados 12 casos de roteador, 20 de normalizador e 9 casos adicionais no código compilado. Veja testes-resumo.json.
 
-Durante implantação, o Telegram confirmou o webhook e o usuário recebeu **33 °C para Curitiba/PR em 24/12/2026 às 14:25 BRT**, na revisão inicial, e novamente às 14:36 BRT na revisão 11, com resposta conversacional e dica de hidratação. A revisão 12 corrigiu a intenção de despedida e agradecimento, foi publicada no mesmo workflow, com 36 nós, conexões e versão ativa conferidas por leitura de volta. Os 1.000 casos são simulados, não representam chamadas externas. O registro de implantação demonstra Curitiba; para fechar o checklist acadêmico de testes ao vivo, execute e registre também São Paulo/SP, Belo Horizonte/MG e uma cidade inexistente.
+Durante implantação, o Telegram confirmou o webhook e o usuário recebeu **33 °C para Curitiba/PR em 24/12/2026 às 14:25 BRT**, na revisão inicial, e novamente às 14:36 BRT na revisão 11, com resposta conversacional e dica de hidratação. A revisão 12 corrigiu a intenção de despedida e agradecimento, foi publicada no mesmo workflow, com 36 nós, conexões e versão ativa conferidas por leitura de volta. Os 1.000 casos são simulados, não representam chamadas externas. O registro de implantação demonstra o funcionamento do Telegram em Curitiba. Em 24/12/2026, o mesmo JSON exportado foi importado em um perfil isolado do n8n 2.27.5 e executado com três entradas adicionais; apenas o Trigger e o envio Telegram foram substituídos por entrada e captura locais para não alterar o bot ativo. Os nós de normalização, geocodificação, HTTP, validação e formatação originais consultaram a API real do OpenWeather. 
+
+| Entrada | Resultado real | Ambiente |
+| --- | --- | --- |
+| Curitiba PR | 30 °C (19:00 BRT) | Telegram + n8n ativo; resposta entregue |
+| São Paulo SP | 26 °C (20:45 BRT) | n8n isolado + OpenWeather, HTTP 200 |
+| Belo Horizonte MG | 27 °C (20:45 BRT) | n8n isolado + OpenWeather, HTTP 200 |
+| Cidadeinexistente PR | Cidade não encontrada; sem consulta de temperatura | n8n isolado + geocodificação real |
+
+As três execuções adicionais foram aprovadas (3/3). O [relatório dos testes reais](evidencias-testes-reais.json) contém o SHA-256 do JSON testado, horários, status HTTP e critérios verificados, sem dados pessoais ou segredos. O teste ponta a ponta pelo Telegram foi confirmado em Curitiba; os outros três casos são testes reais de lógica e API no n8n, não mensagens enviadas pelo Telegram.
 
 ## Referências
 
